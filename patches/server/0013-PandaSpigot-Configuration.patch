@@ -5,7 +5,7 @@ Subject: [PATCH] PandaSpigot Configuration
 
 
 diff --git a/build.gradle.kts b/build.gradle.kts
-index 9c0fdf00d36a48f4f905db9bd760db898fac7f3f..ff5f1a64d56874e7edeaf2de63e09845b410128a 100644
+index dcda259e8af9583ab24598ec5ac1382bae8da517..909b41830c30e5a454fc5831346ce2d3e0a42dbe 100644
 --- a/build.gradle.kts
 +++ b/build.gradle.kts
 @@ -12,6 +12,12 @@ repositories {
@@ -19,7 +19,7 @@ index 9c0fdf00d36a48f4f905db9bd760db898fac7f3f..ff5f1a64d56874e7edeaf2de63e09845
 +    // PandaSpigot end
 +
      // Minecraft libraries:
-     implementation("io.netty:netty-all:4.1.132.Final") // PandaSpigot - Update Netty to 4.1.x
+     implementation("io.netty:netty-all:4.1.141.Final") // PandaSpigot - Update Netty to 4.1.x
      implementation("com.mojang:authlib:1.5.21")
 @@ -52,6 +58,14 @@ tasks {
      shadowJar {

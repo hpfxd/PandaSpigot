@@ -5,7 +5,7 @@ Subject: [PATCH] Update to Netty 4.1.x
 
 
 diff --git a/build.gradle.kts b/build.gradle.kts
-index d05f6cfa9d47a9990911377002a546a0e029f8f6..9c0fdf00d36a48f4f905db9bd760db898fac7f3f 100644
+index fcd4026f3f2d3fdebae6b180115a67f1ec93beab..dcda259e8af9583ab24598ec5ac1382bae8da517 100644
 --- a/build.gradle.kts
 +++ b/build.gradle.kts
 @@ -13,7 +13,7 @@ dependencies {
@@ -13,7 +13,7 @@ index d05f6cfa9d47a9990911377002a546a0e029f8f6..9c0fdf00d36a48f4f905db9bd760db89
  
      // Minecraft libraries:
 -    implementation("com.mojang:netty:1.7.7")
-+    implementation("io.netty:netty-all:4.1.132.Final") // PandaSpigot - Update Netty to 4.1.x
++    implementation("io.netty:netty-all:4.1.141.Final") // PandaSpigot - Update Netty to 4.1.x
      implementation("com.mojang:authlib:1.5.21")
      implementation("org.apache.logging.log4j:log4j-api:2.17.0")
      implementation("org.apache.logging.log4j:log4j-core:2.17.0")
