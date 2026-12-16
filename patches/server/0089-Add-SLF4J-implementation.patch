@@ -5,14 +5,14 @@ Subject: [PATCH] Add SLF4J implementation
 
 
 diff --git a/build.gradle.kts b/build.gradle.kts
-index 38d0ba3600e39f0934885906ac0d18d5b88e9d79..e3c5ee1d106d34bbeb2239739eeb89f237508585 100644
+index 94a4eb1a76fa2c6743049ab72baf9bc3db28fafb..ca419fb6ea71cd758b3be3bdeb54968828bb1623 100644
 --- a/build.gradle.kts
 +++ b/build.gradle.kts
 @@ -24,6 +24,7 @@ dependencies {
      // PandaSpigot start - Update log4j
-     implementation("org.apache.logging.log4j:log4j-api:2.25.3")
-     implementation("org.apache.logging.log4j:log4j-core:2.25.3")
-+    implementation("org.apache.logging.log4j:log4j-slf4j-impl:2.25.3") // PandaSpigot - Add SLF4J logger
+     implementation("org.apache.logging.log4j:log4j-api:2.26.1")
+     implementation("org.apache.logging.log4j:log4j-core:2.26.1")
++    implementation("org.apache.logging.log4j:log4j-slf4j-impl:2.26.1") // PandaSpigot - Add SLF4J logger
      // PandaSpigot end
      implementation("org.apache.commons:commons-lang3:3.3.2")
      implementation("commons-io:commons-io:2.4")

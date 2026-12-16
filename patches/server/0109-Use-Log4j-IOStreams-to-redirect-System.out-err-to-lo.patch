@@ -12,14 +12,14 @@ results in a separate line, even though it should not result in
 a line break. Log4j's implementation handles it correctly.
 
 diff --git a/build.gradle.kts b/build.gradle.kts
-index e3c5ee1d106d34bbeb2239739eeb89f237508585..4a7879a5ff235fedaae167331cac06f08d0e8b6d 100644
+index ca419fb6ea71cd758b3be3bdeb54968828bb1623..19665a2e798fe2064e3f774209a6c3f42dd73ba2 100644
 --- a/build.gradle.kts
 +++ b/build.gradle.kts
 @@ -25,6 +25,7 @@ dependencies {
-     implementation("org.apache.logging.log4j:log4j-api:2.25.3")
-     implementation("org.apache.logging.log4j:log4j-core:2.25.3")
-     implementation("org.apache.logging.log4j:log4j-slf4j-impl:2.25.3") // PandaSpigot - Add SLF4J logger
-+    implementation("org.apache.logging.log4j:log4j-iostreams:2.25.3") // PandaSpigot - Add Log4j IOStreams
+     implementation("org.apache.logging.log4j:log4j-api:2.26.1")
+     implementation("org.apache.logging.log4j:log4j-core:2.26.1")
+     implementation("org.apache.logging.log4j:log4j-slf4j-impl:2.26.1") // PandaSpigot - Add SLF4J logger
++    implementation("org.apache.logging.log4j:log4j-iostreams:2.26.1") // PandaSpigot - Add Log4j IOStreams
      // PandaSpigot end
      implementation("org.apache.commons:commons-lang3:3.3.2")
      implementation("commons-io:commons-io:2.4")

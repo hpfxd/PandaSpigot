@@ -5,7 +5,7 @@ Subject: [PATCH] Adventure API
 
 
 diff --git a/build.gradle.kts b/build.gradle.kts
-index 4a7879a5ff235fedaae167331cac06f08d0e8b6d..5fd93af71de1c39690c5335b94b9cb2b62af14d1 100644
+index 19665a2e798fe2064e3f774209a6c3f42dd73ba2..a3a406e811d364f4d03a710f54f78a62c3bab77f 100644
 --- a/build.gradle.kts
 +++ b/build.gradle.kts
 @@ -4,6 +4,7 @@ plugins {
@@ -17,7 +17,7 @@ index 4a7879a5ff235fedaae167331cac06f08d0e8b6d..5fd93af71de1c39690c5335b94b9cb2b
  repositories {
      maven(url = "https://libraries.minecraft.net")
 @@ -43,7 +44,7 @@ dependencies {
-     implementation("org.jline:jline-terminal-jni:3.30.9")
+     implementation("org.jline:jline-terminal-jni:3.30.17")
      // PandaSpigot end
  
 -    implementation("net.kyori:adventure-key:4.21.0") // PandaSpigot - Add Channel initialization listeners
