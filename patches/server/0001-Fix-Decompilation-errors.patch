@@ -2016,6 +2016,60 @@ index c42975142f99549e02bd34a2f021afe241aa7e18..4f1bafef7e26f530c3bff6a0dd88f1f1
  
          for (IRecipe irecipe : CraftingManager.getInstance().getRecipes()) {
              if (irecipe.b() != null) {
+diff --git a/src/main/java/net/minecraft/server/TileEntityMobSpawnerData.java b/src/main/java/net/minecraft/server/TileEntityMobSpawnerData.java
+deleted file mode 100644
+index b8c8ae7eca4903c9beb07653404736d28fee7c99..0000000000000000000000000000000000000000
+--- a/src/main/java/net/minecraft/server/TileEntityMobSpawnerData.java
++++ /dev/null
+@@ -1,48 +0,0 @@
+-package net.minecraft.server;
+-
+-public class TileEntityMobSpawnerData extends WeightedRandom.WeightedRandomChoice {
+-
+-    private final NBTTagCompound c;
+-    private final String d;
+-    final MobSpawnerAbstract b;
+-
+-    public TileEntityMobSpawnerData(MobSpawnerAbstract mobspawnerabstract, NBTTagCompound nbttagcompound) {
+-        this(mobspawnerabstract, nbttagcompound.getCompound("Properties"), nbttagcompound.getString("Type"), nbttagcompound.getInt("Weight"));
+-    }
+-
+-    public TileEntityMobSpawnerData(MobSpawnerAbstract mobspawnerabstract, NBTTagCompound nbttagcompound, String s) {
+-        this(mobspawnerabstract, nbttagcompound, s, 1);
+-    }
+-
+-    private TileEntityMobSpawnerData(MobSpawnerAbstract mobspawnerabstract, NBTTagCompound nbttagcompound, String s, int i) {
+-        super(i);
+-        this.b = mobspawnerabstract;
+-        if (s.equals("Minecart")) {
+-            if (nbttagcompound != null) {
+-                s = EntityMinecartAbstract.EnumMinecartType.a(nbttagcompound.getInt("Type")).b();
+-            } else {
+-                s = "MinecartRideable";
+-            }
+-        }
+-
+-        this.c = nbttagcompound;
+-        this.d = s;
+-    }
+-
+-    public NBTTagCompound a() {
+-        NBTTagCompound nbttagcompound = new NBTTagCompound();
+-
+-        nbttagcompound.set("Properties", this.c);
+-        nbttagcompound.setString("Type", this.d);
+-        nbttagcompound.setInt("Weight", this.a);
+-        return nbttagcompound;
+-    }
+-
+-    static String a(TileEntityMobSpawnerData tileentitymobspawnerdata) {
+-        return tileentitymobspawnerdata.d;
+-    }
+-
+-    static NBTTagCompound b(TileEntityMobSpawnerData tileentitymobspawnerdata) {
+-        return tileentitymobspawnerdata.c;
+-    }
+-}
 diff --git a/src/main/java/net/minecraft/server/WhiteList.java b/src/main/java/net/minecraft/server/WhiteList.java
 index 7b634e34c20f0258f5ce43247746d9ea7869af01..63eaa8f67a24745eec345c99d259b2fd21cfacd7 100644
 --- a/src/main/java/net/minecraft/server/WhiteList.java
