@@ -1,0 +1,33 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: daniel-skopek <daniel.skopek1@gmail.com>
+Date: Fri, 4 Dec 2026 15:37:50 +0100
+Subject: [PATCH] Fix UserCache thread safety
+
+UserCache used non-thread-safe HashMaps and a shared SimpleDateFormat. Saving the user cache from multiple threads (e.g. an async plugin checking bans while a player logs in) could corrupt the maps or make SimpleDateFormat#format throw ArrayIndexOutOfBoundsException in BaseCalendar.
+
+Use concurrent maps and synchronize the save method.
+
+diff --git a/src/main/java/net/minecraft/server/UserCache.java b/src/main/java/net/minecraft/server/UserCache.java
+index a989de2caee8e1cdea731fcf7dd112a4a6dd840a..5e305a706eec3eebea386c39156f13743cfd7e27 100644
+--- a/src/main/java/net/minecraft/server/UserCache.java
++++ b/src/main/java/net/minecraft/server/UserCache.java
+@@ -40,8 +40,8 @@ import org.apache.commons.io.IOUtils;
+ public class UserCache {
+ 
+     public static final SimpleDateFormat a = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss Z");
+-    private final Map<String, UserCache.UserCacheEntry> c = Maps.newHashMap();
+-    private final Map<UUID, UserCache.UserCacheEntry> d = Maps.newHashMap();
++    private final Map<String, UserCache.UserCacheEntry> c = Maps.newConcurrentMap(); // PandaSpigot - thread-safe
++    private final Map<UUID, UserCache.UserCacheEntry> d = Maps.newConcurrentMap(); // PandaSpigot - thread-safe
+     private final java.util.Deque<GameProfile> e = new java.util.concurrent.LinkedBlockingDeque<GameProfile>(); // CraftBukkit
+     private final MinecraftServer f;
+     protected final Gson b;
+@@ -223,7 +223,7 @@ public class UserCache {
+ 
+     }
+ 
+-    public void c() {
++    public synchronized void c() { // PandaSpigot - SimpleDateFormat is not thread-safe and the file must not be written concurrently
+         String s = this.b.toJson(this.a(org.spigotmc.SpigotConfig.userCacheCap));
+         BufferedWriter bufferedwriter = null;
+ 
